@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse, save, and play games from the original Hypackel library.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>TLC games</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23603be5'/%3E%3Cpath d='M8 12h16v8H8zM12 14v4m-2-2h4m6 0h2' stroke='white' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="catalog.js?v=5" defer></script>
+  <script src="game-player.js" defer></script>
+  <script src="app.js?v=4" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 8h8c2.3 0 3.6 1.3 4.1 3.4l1 4.3c.6 2.5-1.7 3.8-3.4 2.3l-2-1.8H8.3l-2 1.8c-1.7 1.5-4 .2-3.4-2.3l1-4.3C4.4 9.3 5.7 8 8 8Z"/><path d="M8 10.8v4.4M5.8 13h4.4m5.4-.9h.01m2.6 2h.01"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.9c0 4.8-8.5 9.8-8.5 9.8s-8.5-5-8.5-9.8a4.3 4.3 0 0 1 8.5-1 4.3 4.3 0 0 1 8.5 1Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 8h.01m8 0h.01m-4 4h.01m-4 4h.01m8 0h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6"/><path d="m15.4 15.4 4 4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5.8 10 6.2-10 6.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M9 4h9a2 2 0 0 1 2 2v9"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3.5 7 8.5-4 8.5 4v10L12 21l-8.5-4zM3.5 7l8.5 4 8.5-4M12 11v10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to games</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#browse">
+      <span class="brand-logo"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg></span>
+      <span>TLC games</span>
+    </a>
+    <nav class="navigation" aria-label="Library">
+      <a href="#browse" data-view="browse" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Browse games</a>
+      <a href="#favorites" data-view="favorites"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Favorites <span id="favorites-count"></span></a>
+      <a href="#recent" data-view="recent"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> Recently played</a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="collection-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span>
+      <strong id="catalog-count">464 games</strong>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="toolbar">
+      <button class="mobile-nav icon-button" id="mobile-nav" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <div class="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off">
+        <kbd> / </kbd>
+      </div>
+      <button class="surprise" id="surprise"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg><span>Surprise me</span></button>
+    </header>
+    <main id="main" class="main" tabindex="-1">
+      <div class="intro">
+        <h1 id="page-title">Game Library</h1>
+        <p id="page-description">Find and play games from the Hypackel library.</p>
+      </div>
+      <section class="spotlight" id="spotlight" aria-labelledby="featured-title">
+        <div class="spotlight-art" aria-hidden="true"></div>
+        <div class="spotlight-content">
+          <span class="spotlight-label">Featured game</span>
+          <h2 id="featured-title">PolyTrack</h2>
+          <p>Race the clock on low-poly tracks full of tight turns, loops, and jumps.</p>
+          <button class="play-feature" id="play-feature"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Play PolyTrack</button>
+        </div>
+      </section>
+      <section class="games" aria-labelledby="game-list-title">
+        <div class="filters" id="filters" aria-label="Filter by genre"></div>
+        <div class="section-head">
+          <h2 id="game-list-title">All games</h2>
+          <span id="result-count" aria-live="polite"></span>
+          <label class="sort"><span class="visually-hidden">Sort games</span><select id="sort"><option value="featured">Featured</option><option value="asc">Title A–Z</option><option value="desc">Title Z–A</option></select></label>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden></div>
+        <div class="load-wrap"><button class="outline-button" id="more" hidden>Load more games</button></div>
+        <noscript>Enable JavaScript to browse and launch games.</noscript>
+      </section>
+    </main>
+  </div>
+  <dialog class="player" id="player" aria-labelledby="player-title">
+    <header class="player-bar">
+      <h2 id="player-title"></h2>
+      <button class="icon-button player-fullscreen" id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      <a class="icon-button" id="open-game" target="_blank" rel="noopener noreferrer" title="Play in a full tab" aria-label="Open game in a new tab"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button class="icon-button" id="close-player" title="Close game" aria-label="Close game" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="player-body" id="player-body"></div>
+    <p class="player-status" id="player-status" role="status" hidden></p>
+    <p class="player-rotate" id="player-rotate" hidden>Turn your phone sideways for larger controls.</p>
+  </dialog>
+</body>
+</html>
